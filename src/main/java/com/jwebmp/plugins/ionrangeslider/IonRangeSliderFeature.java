@@ -28,8 +28,8 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @author GedMarc
  * @since 09 Jun 2017
  */
-public class IonRangeSliderFeature
-		extends Feature<IonRangeSliderFeature, IonRangeSliderOptions<?>, IonRangeSliderFeature>
+public class IonRangeSliderFeature<J extends IonRangeSliderFeature<J>>
+		extends Feature<J, IonRangeSliderOptions<?>, J>
 {
 	/*
 	 * Constructs a new IonRangeSliderFeature

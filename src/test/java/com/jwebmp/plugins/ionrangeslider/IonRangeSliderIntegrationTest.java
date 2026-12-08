@@ -15,7 +15,7 @@ class IonRangeSliderIntegrationTest extends BaseIntegrationTest {
 
     @Override
     protected String htmlSupplier() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.setID("served");
         slider.setSkin(IonRangeSliderTheme.Modern);
         slider.getOptions().setType(IonRangeSliderTypes.Double).setMin(0).setMax(1000).setFrom(250).setTo(750);

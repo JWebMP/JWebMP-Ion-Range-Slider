@@ -30,15 +30,15 @@ import com.jwebmp.core.plugins.ComponentInformation;
 @ComponentInformation(name = "Ion Range Slider",
 		description = "Ion.RangeSlider. Is an easy, flexible and responsive range slider with tons of options.",
 		url = "https://github.com/JWebMP/JWebMP-Ion-Range-Slider")
-public class IonRangeSlider
-		extends Input<InputAttributes, IonRangeSlider>
+public class IonRangeSlider<J extends IonRangeSlider<J>>
+		extends Input<InputAttributes, J>
 {
 
 
 	/**
 	 * The feature for this select
 	 */
-	private IonRangeSliderFeature feature;
+	private IonRangeSliderFeature<?> feature;
 
 	/*
 	 * Constructs a new IonRangeSlider
@@ -55,11 +55,11 @@ public class IonRangeSlider
 	 *
 	 * @return
 	 */
-	public IonRangeSliderFeature getFeature()
+	public IonRangeSliderFeature<?> getFeature()
 	{
 		if (feature == null)
 		{
-			feature = new IonRangeSliderFeature(this);
+			feature = new IonRangeSliderFeature<>(this);
 		}
 		return feature;
 	}
@@ -71,10 +71,11 @@ public class IonRangeSlider
 	 *
 	 * @return
 	 */
-	public IonRangeSlider setFeature(IonRangeSliderFeature feature)
+	@SuppressWarnings("unchecked")
+	public J setFeature(IonRangeSliderFeature<?> feature)
 	{
 		this.feature = feature;
-		return this;
+		return (J) this;
 	}
 
 	@Override
@@ -114,9 +115,10 @@ public class IonRangeSlider
 	 *
 	 * @return this
 	 */
-	public IonRangeSlider setSkin(IonRangeSliderTheme skin)
+	@SuppressWarnings("unchecked")
+	public J setSkin(IonRangeSliderTheme skin)
 	{
 		getFeature().getOptions().setSkin(skin);
-		return this;
+		return (J) this;
 	}
 }

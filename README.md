@@ -28,7 +28,7 @@ the `jquery` plugin.
 ## Usage
 
 ```java
-IonRangeSlider slider = new IonRangeSlider();
+IonRangeSlider<?> slider = new IonRangeSlider<>();
 slider.setSkin(IonRangeSliderTheme.Round);
 slider.getOptions()
       .setType(IonRangeSliderTypes.Double)
@@ -49,6 +49,9 @@ The range is validated when the script is rendered (`IonRangeSliderOptions.valid
 
 * `skin` is now an option (`IonRangeSliderTheme`: Flat, Big, Modern, Round, Sharp, Square). The old Html5, Nice and Simple
   skins do not exist in ion.rangeSlider 2.x and were removed.
+* `IonRangeSlider<J>`, `IonRangeSliderFeature<J>` and `IonRangeSliderOptions<J>` follow the JWebMP self-type convention: every fluent
+  setter (`setSkin`, `setFeature` and all option setters) returns `J`. Extend with `class MySlider extends IonRangeSlider<MySlider>`.
+  Code that used the raw `IonRangeSlider` or `IonRangeSliderOptions` types still compiles (with rawtypes warnings).
 * `setDisabled` renders the library option `disable`.
 * `prefix`, `postfix`, `max_postfix` and `prettify_separator` are `String` (a `char` overload is kept).
 * `debounce`, `pin` and `snaps` were Ionic options that the library never had; they are no longer rendered.

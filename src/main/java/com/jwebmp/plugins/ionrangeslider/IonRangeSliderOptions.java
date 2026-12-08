@@ -265,10 +265,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setDebounce(Integer debounce)
+	@SuppressWarnings("unchecked")
+	public J setDebounce(Integer debounce)
 	{
 		this.debounce = debounce;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -289,11 +290,12 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setDualKnobs(Boolean dualKnobs)
+	@SuppressWarnings("unchecked")
+	public J setDualKnobs(Boolean dualKnobs)
 	{
 		this.dualKnobs = dualKnobs;
 		this.type = Boolean.TRUE.equals(dualKnobs) ? IonRangeSliderTypes.Double : IonRangeSliderTypes.Single;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -313,10 +315,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMax(Number max)
+	@SuppressWarnings("unchecked")
+	public J setMax(Number max)
 	{
 		this.max = max;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -336,10 +339,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMin(Number min)
+	@SuppressWarnings("unchecked")
+	public J setMin(Number min)
 	{
 		this.min = min;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -360,10 +364,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPin(Boolean pin)
+	@SuppressWarnings("unchecked")
+	public J setPin(Boolean pin)
 	{
 		this.pin = pin;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -384,10 +389,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setSnaps(Boolean snaps)
+	@SuppressWarnings("unchecked")
+	public J setSnaps(Boolean snaps)
 	{
 		this.snaps = snaps;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -407,10 +413,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setStep(Number step)
+	@SuppressWarnings("unchecked")
+	public J setStep(Number step)
 	{
 		this.step = step;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -430,10 +437,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setType(IonRangeSliderTypes type)
+	@SuppressWarnings("unchecked")
+	public J setType(IonRangeSliderTypes type)
 	{
 		this.type = type;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -453,10 +461,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setFrom(Number from)
+	@SuppressWarnings("unchecked")
+	public J setFrom(Number from)
 	{
 		this.from = from;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -476,10 +485,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setTo(Number to)
+	@SuppressWarnings("unchecked")
+	public J setTo(Number to)
 	{
 		this.to = to;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -499,10 +509,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setGrid(Boolean grid)
+	@SuppressWarnings("unchecked")
+	public J setGrid(Boolean grid)
 	{
 		this.grid = grid;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -522,10 +533,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrefix(String prefix)
+	@SuppressWarnings("unchecked")
+	public J setPrefix(String prefix)
 	{
 		this.prefix = prefix;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -535,7 +547,8 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrefix(char prefix)
+	@SuppressWarnings("unchecked")
+	public J setPrefix(char prefix)
 	{
 		return setPrefix(String.valueOf(prefix));
 	}
@@ -561,10 +574,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setValues(List<Number> values)
+	@SuppressWarnings("unchecked")
+	public J setValues(List<Number> values)
 	{
 		this.values = values;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -584,10 +598,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrettifyEnabled(Boolean prettifyEnabled)
+	@SuppressWarnings("unchecked")
+	public J setPrettifyEnabled(Boolean prettifyEnabled)
 	{
 		this.prettifyEnabled = prettifyEnabled;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -607,10 +622,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrettifySeparater(String prettifySeparater)
+	@SuppressWarnings("unchecked")
+	public J setPrettifySeparater(String prettifySeparater)
 	{
 		this.prettifySeparater = prettifySeparater;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -620,7 +636,8 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrettifySeparater(char prettifySeparater)
+	@SuppressWarnings("unchecked")
+	public J setPrettifySeparater(char prettifySeparater)
 	{
 		return setPrettifySeparater(String.valueOf(prettifySeparater));
 	}
@@ -642,10 +659,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrettify(JavascriptFunction prettify)
+	@SuppressWarnings("unchecked")
+	public J setPrettify(JavascriptFunction prettify)
 	{
 		this.prettify = prettify;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -665,10 +683,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPostfix(String postfix)
+	@SuppressWarnings("unchecked")
+	public J setPostfix(String postfix)
 	{
 		this.postfix = postfix;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -678,7 +697,8 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPostfix(char postfix)
+	@SuppressWarnings("unchecked")
+	public J setPostfix(char postfix)
 	{
 		return setPostfix(String.valueOf(postfix));
 	}
@@ -700,10 +720,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMaxPostfix(String maxPostfix)
+	@SuppressWarnings("unchecked")
+	public J setMaxPostfix(String maxPostfix)
 	{
 		this.maxPostfix = maxPostfix;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -713,7 +734,8 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMaxPostfix(char maxPostfix)
+	@SuppressWarnings("unchecked")
+	public J setMaxPostfix(char maxPostfix)
 	{
 		return setMaxPostfix(String.valueOf(maxPostfix));
 	}
@@ -735,10 +757,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setDecorateBoth(Boolean decorateBoth)
+	@SuppressWarnings("unchecked")
+	public J setDecorateBoth(Boolean decorateBoth)
 	{
 		this.decorateBoth = decorateBoth;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -758,10 +781,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setValueSeparator(String valueSeparator)
+	@SuppressWarnings("unchecked")
+	public J setValueSeparator(String valueSeparator)
 	{
 		this.valueSeparator = valueSeparator;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -781,10 +805,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setHideMinMax(Boolean hideMinMax)
+	@SuppressWarnings("unchecked")
+	public J setHideMinMax(Boolean hideMinMax)
 	{
 		this.hideMinMax = hideMinMax;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -804,10 +829,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setHideFromTo(Boolean hideFromTo)
+	@SuppressWarnings("unchecked")
+	public J setHideFromTo(Boolean hideFromTo)
 	{
 		this.hideFromTo = hideFromTo;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -827,10 +853,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setForceEdges(Boolean forceEdges)
+	@SuppressWarnings("unchecked")
+	public J setForceEdges(Boolean forceEdges)
 	{
 		this.forceEdges = forceEdges;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -850,10 +877,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setGridNumber(Number gridNumber)
+	@SuppressWarnings("unchecked")
+	public J setGridNumber(Number gridNumber)
 	{
 		this.gridNumber = gridNumber;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -873,10 +901,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setGridSnap(Boolean gridSnap)
+	@SuppressWarnings("unchecked")
+	public J setGridSnap(Boolean gridSnap)
 	{
 		this.gridSnap = gridSnap;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -896,10 +925,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setFromFixed(Boolean fromFixed)
+	@SuppressWarnings("unchecked")
+	public J setFromFixed(Boolean fromFixed)
 	{
 		this.fromFixed = fromFixed;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -919,10 +949,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setToFixed(Boolean toFixed)
+	@SuppressWarnings("unchecked")
+	public J setToFixed(Boolean toFixed)
 	{
 		this.toFixed = toFixed;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -942,10 +973,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setFromMin(Number fromMin)
+	@SuppressWarnings("unchecked")
+	public J setFromMin(Number fromMin)
 	{
 		this.fromMin = fromMin;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -965,10 +997,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setFromMax(Number fromMax)
+	@SuppressWarnings("unchecked")
+	public J setFromMax(Number fromMax)
 	{
 		this.fromMax = fromMax;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -988,10 +1021,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setToMin(Number toMin)
+	@SuppressWarnings("unchecked")
+	public J setToMin(Number toMin)
 	{
 		this.toMin = toMin;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1011,10 +1045,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setToMax(Number toMax)
+	@SuppressWarnings("unchecked")
+	public J setToMax(Number toMax)
 	{
 		this.toMax = toMax;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1034,10 +1069,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setDisabled(Boolean disabled)
+	@SuppressWarnings("unchecked")
+	public J setDisabled(Boolean disabled)
 	{
 		this.disabled = disabled;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1057,10 +1093,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setKeyboard(Boolean keyboard)
+	@SuppressWarnings("unchecked")
+	public J setKeyboard(Boolean keyboard)
 	{
 		this.keyboard = keyboard;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1080,10 +1117,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setKeyboardStep(Number keyboardStep)
+	@SuppressWarnings("unchecked")
+	public J setKeyboardStep(Number keyboardStep)
 	{
 		this.keyboardStep = keyboardStep;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1103,10 +1141,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMinInterval(Number minInterval)
+	@SuppressWarnings("unchecked")
+	public J setMinInterval(Number minInterval)
 	{
 		this.minInterval = minInterval;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1126,10 +1165,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMaxInterval(Number maxInterval)
+	@SuppressWarnings("unchecked")
+	public J setMaxInterval(Number maxInterval)
 	{
 		this.maxInterval = maxInterval;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1149,10 +1189,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setDragInterval(Boolean dragInterval)
+	@SuppressWarnings("unchecked")
+	public J setDragInterval(Boolean dragInterval)
 	{
 		this.dragInterval = dragInterval;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1172,10 +1213,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setSkin(IonRangeSliderTheme skin)
+	@SuppressWarnings("unchecked")
+	public J setSkin(IonRangeSliderTheme skin)
 	{
 		this.skin = skin;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1195,10 +1237,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setBlock(Boolean block)
+	@SuppressWarnings("unchecked")
+	public J setBlock(Boolean block)
 	{
 		this.block = block;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1218,10 +1261,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setExtraClasses(String extraClasses)
+	@SuppressWarnings("unchecked")
+	public J setExtraClasses(String extraClasses)
 	{
 		this.extraClasses = extraClasses;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1241,10 +1285,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setGridMargin(Boolean gridMargin)
+	@SuppressWarnings("unchecked")
+	public J setGridMargin(Boolean gridMargin)
 	{
 		this.gridMargin = gridMargin;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1264,10 +1309,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMinPrefix(String minPrefix)
+	@SuppressWarnings("unchecked")
+	public J setMinPrefix(String minPrefix)
 	{
 		this.minPrefix = minPrefix;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1287,10 +1333,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMaxPrefix(String maxPrefix)
+	@SuppressWarnings("unchecked")
+	public J setMaxPrefix(String maxPrefix)
 	{
 		this.maxPrefix = maxPrefix;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1310,10 +1357,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setDragOverLimit(Boolean dragOverLimit)
+	@SuppressWarnings("unchecked")
+	public J setDragOverLimit(Boolean dragOverLimit)
 	{
 		this.dragOverLimit = dragOverLimit;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1333,10 +1381,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setFromShadow(Boolean fromShadow)
+	@SuppressWarnings("unchecked")
+	public J setFromShadow(Boolean fromShadow)
 	{
 		this.fromShadow = fromShadow;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1356,10 +1405,11 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setToShadow(Boolean toShadow)
+	@SuppressWarnings("unchecked")
+	public J setToShadow(Boolean toShadow)
 	{
 		this.toShadow = toShadow;
-		return this;
+		return (J) this;
 	}
 
 	/**
@@ -1376,7 +1426,8 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 * @throws IllegalArgumentException
 	 * 		when the range cannot be rendered
 	 */
-	public IonRangeSliderOptions validate()
+	@SuppressWarnings("unchecked")
+	public J validate()
 	{
 		requireFinite("min", min);
 		requireFinite("max", max);
@@ -1392,7 +1443,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 		{
 			throw new IllegalArgumentException("Ion Range Slider from (" + from + ") must not be greater than to (" + to + ")");
 		}
-		return this;
+		return (J) this;
 	}
 
 	private Number clamp(Number value)

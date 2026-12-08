@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class IonRangeSliderRenderTest {
 
-    private static Page<?> pageWith(IonRangeSlider slider) {
+    private static Page<?> pageWith(IonRangeSlider<?> slider) {
         Page<?> page = new Page<>();
         page.getOptions().setDynamicRender(false);
         page.getBody().add(new DivSimple<>().add(slider));
@@ -19,18 +19,18 @@ class IonRangeSliderRenderTest {
     }
 
     /** The markup the page renders */
-    private static String html(IonRangeSlider slider) {
+    private static String html(IonRangeSlider<?> slider) {
         return pageWith(slider).toString(true);
     }
 
     /** The script the page serves for its components (what the dynamic script rendering serves) */
-    private static String script(IonRangeSlider slider) {
+    private static String script(IonRangeSlider<?> slider) {
         return pageWith(slider).renderJavascript().toString();
     }
 
     @Test
     void rendersHiddenInputAndSerialisedOptions() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.setID("irs1");
         slider.setSkin(IonRangeSliderTheme.Round);
         slider.getOptions().setType(IonRangeSliderTypes.Double)
@@ -62,7 +62,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void snakeCaseLibraryOptionNamesAreUsed() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setMin(0).setMax(100).setFromMin(10).setFromMax(60).setToMax(90)
                 .setMinInterval(5).setHideMinMax(true).setGridNumber(8).setPrettifyEnabled(false);
 
@@ -76,7 +76,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void legacyIonicOnlyOptionsAreNotSerialised() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setDebounce(10).setPin(true).setSnaps(true).setDualKnobs(true);
 
         String js = slider.renderJavascript().toString();
@@ -89,7 +89,7 @@ class IonRangeSliderRenderTest {
     @Test
     void everySkinRendersItsOwnName() {
         for (IonRangeSliderTheme skin : IonRangeSliderTheme.values()) {
-            IonRangeSlider slider = new IonRangeSlider().setSkin(skin);
+            IonRangeSlider<?> slider = new IonRangeSlider<>().setSkin(skin);
             assertTrue(slider.renderJavascript().toString().contains("\"skin\" : \"" + skin.name().toLowerCase() + "\""));
             assertEquals(skin, slider.getSkin());
         }
@@ -98,7 +98,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void minGreaterThanMaxIsRejected() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setMin(100).setMax(10);
 
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> slider.getOptions().validate());
@@ -109,7 +109,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void fromAboveMaxAndToBelowMinAreClampedIntoRange() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setType(IonRangeSliderTypes.Double).setMin(10).setMax(100).setFrom(-5).setTo(500);
 
         String html = script(slider);
@@ -121,7 +121,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void singleSliderFromAboveMaxIsClampedToMax() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setMin(0).setMax(50).setFrom(51);
 
         assertTrue(slider.renderJavascript().toString().contains("\"from\" : 50"));
@@ -129,7 +129,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void valuesOnTheBoundariesAreKept() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setType(IonRangeSliderTypes.Double).setMin(0).setMax(100).setFrom(0).setTo(100);
 
         String js = slider.renderJavascript().toString();
@@ -138,7 +138,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void minEqualToMaxIsAccepted() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setMin(7).setMax(7).setFrom(7);
 
         String js = slider.renderJavascript().toString();
@@ -147,7 +147,7 @@ class IonRangeSliderRenderTest {
 
     @Test
     void doubleSliderWithFromAboveToIsRejected() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setType(IonRangeSliderTypes.Double).setMin(0).setMax(100).setFrom(80).setTo(20);
 
         assertThrows(IllegalArgumentException.class, () -> slider.getOptions().validate());
@@ -155,22 +155,37 @@ class IonRangeSliderRenderTest {
 
     @Test
     void nonFiniteBoundsAreRejected() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setMax(Double.NaN);
         assertThrows(IllegalArgumentException.class, () -> slider.getOptions().validate());
 
-        IonRangeSlider infinite = new IonRangeSlider();
+        IonRangeSlider<?> infinite = new IonRangeSlider<>();
         infinite.getOptions().setMin(Double.NEGATIVE_INFINITY);
         assertThrows(IllegalArgumentException.class, () -> infinite.getOptions().validate());
     }
 
     @Test
     void decimalStepsAreSerialisedAsNumbers() {
-        IonRangeSlider slider = new IonRangeSlider();
+        IonRangeSlider<?> slider = new IonRangeSlider<>();
         slider.getOptions().setMin(-0.5).setMax(0.5).setStep(0.25).setFrom(0.25);
 
         String js = slider.renderJavascript().toString();
         assertTrue(js.contains("\"min\" : -0.5") && js.contains("\"step\" : 0.25") && js.contains("\"from\" : 0.25"), js);
+    }
+
+    static class MySlider extends IonRangeSlider<MySlider> {}
+
+    static class MyOptions extends IonRangeSliderOptions<MyOptions> {}
+
+    @Test
+    void fluentSettersReturnTheGenericSelfTypeWithoutCasts() {
+        MySlider slider = new MySlider().setSkin(IonRangeSliderTheme.Big).setFeature(new IonRangeSliderFeature<>(new MySlider()));
+        assertNotNull(slider);
+
+        MyOptions options = new MyOptions().setMin(1).setMax(9).setFrom(3).setType(IonRangeSliderTypes.Single)
+                .setPrefix('$').setPostfix("kg").setDisabled(false).setSkin(IonRangeSliderTheme.Sharp);
+        assertEquals(3, options.getFrom());
+        assertSame(options, options.validate());
     }
 
     private static Throwable rootCause(Throwable t) {
