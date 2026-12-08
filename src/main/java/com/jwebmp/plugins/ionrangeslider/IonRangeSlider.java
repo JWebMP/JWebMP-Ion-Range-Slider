@@ -22,14 +22,14 @@ import com.jwebmp.core.base.html.attributes.InputAttributes;
 import com.jwebmp.core.plugins.ComponentInformation;
 
 /**
- * Turn checkboxes and radio buttons into toggle switches. Created by Mattia Larentis, maintained by Emanuele Marchi and Peter Stein with the help of the community.
+ * A range slider backed by ion.rangeSlider, rendered on a hidden text input. Requires jQuery.
  *
  * @author GedMarc
  * @since 09 Jun 2017
  */
 @ComponentInformation(name = "Ion Range Slider",
 		description = "Ion.RangeSlider. Is an easy, flexible and responsive range slider with tons of options.",
-		url = "https://github.com/GedMarc/JWebMP-Ion-Range-Slider")
+		url = "https://github.com/JWebMP/JWebMP-Ion-Range-Slider")
 public class IonRangeSlider
 		extends Input<InputAttributes, IonRangeSlider>
 {
@@ -39,10 +39,6 @@ public class IonRangeSlider
 	 * The feature for this select
 	 */
 	private IonRangeSliderFeature feature;
-	/**
-	 * Apply a skin
-	 */
-	private IonRangeSliderTheme skin;
 
 	/*
 	 * Constructs a new IonRangeSlider
@@ -100,30 +96,27 @@ public class IonRangeSlider
 	}
 
 	/**
-	 * Gets a skin
+	 * Gets the skin
 	 *
-	 * @return
+	 * @return the skin, or null when the library default (flat) applies
 	 */
 	public IonRangeSliderTheme getSkin()
 	{
-		return skin;
+		return getFeature().getOptions().getSkin();
 	}
 
 	/**
-	 * Sets a skin
+	 * Sets the skin. All skins are in the one stylesheet, so this only selects the {@code irs--<skin>} class through the
+	 * {@code skin} option.
 	 *
 	 * @param skin
+	 * 		The skin to apply
 	 *
-	 * @return
+	 * @return this
 	 */
 	public IonRangeSlider setSkin(IonRangeSliderTheme skin)
 	{
-		if (this.skin != null)
-		{
-			getCssReferences().remove(this.skin.getData());
-		}
-		this.skin = skin;
-		getCssReferences().add(skin.getData());
+		getFeature().getOptions().setSkin(skin);
 		return this;
 	}
 }

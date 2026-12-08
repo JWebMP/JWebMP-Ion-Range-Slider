@@ -20,8 +20,7 @@ package com.jwebmp.plugins.ionrangeslider;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.ComponentHierarchyBase;
 
-import static com.guicedee.services.jsonrepresentation.json.StaticStrings.STRING_CLOSING_BRACKET_SEMICOLON;
-import static com.jwebmp.core.utilities.StaticStrings.*;
+import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.STRING_CLOSING_BRACKET_SEMICOLON;
 
 /**
  * Creates toast messages
@@ -40,11 +39,25 @@ public class IonRangeSliderFeature
 		super("IonRangeSliderFeature", component);
 	}
 	
+	/**
+	 * Adding a feature to a component renders it once, before the caller has had the chance to set any options. The script is
+	 * therefore rebuilt from the current options every time it is rendered, which is also where the min/max boundaries are
+	 * validated.
+	 */
+	@Override
+	public StringBuilder renderJavascript()
+	{
+		getQueries().clear();
+		setRenderAfterLoad(false);
+		return super.renderJavascript();
+	}
+
 	@Override
 	protected void assignFunctionsToComponent()
 	{
+		getOptions().validate();
 		addQuery(getComponent().asBase()
-		                       .getJQueryID() + "ionRangeSlider(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
+		                       .getJQueryID() + "ionRangeSlider(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
 	}
 	
 	/**

@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.ionrangeslider;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import com.jwebmp.core.htmlbuilder.javascript.JavascriptFunction;
@@ -19,10 +20,12 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	/**
 	 * How long, in milliseconds, to wait to trigger the ionChange event after each change in the range value. Default 0.
 	 */
+	@JsonIgnore
 	private Integer debounce;
 	/**
 	 * Show two knobs. Defaults to false.
 	 */
+	@JsonIgnore
 	private Boolean dualKnobs;
 	/**
 	 * Maximum integer value of the range. Defaults to 100.
@@ -35,10 +38,12 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	/**
 	 * If true, a pin with integer value is shown when the knob is pressed. Defaults to false.
 	 */
+	@JsonIgnore
 	private Boolean pin;
 	/**
 	 * If true, the knob snaps to tick marks evenly spaced based on the step property value. Defaults to false.
 	 */
+	@JsonIgnore
 	private Boolean snaps;
 	/**
 	 * Specifies the value granularity. Defaults to 1.
@@ -63,7 +68,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	/**
 	 * Any prefix for the number entered
 	 */
-	private Character prefix;
+	private String prefix;
 	/**
 	 * Use a custom range of numbers for the slider
 	 */
@@ -77,7 +82,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 * Sets a specific thousand separater
 	 */
 	@JsonProperty("prettify_separator")
-	private Character prettifySeparater;
+	private String prettifySeparater;
 	/**
 	 * A custom function used to prettify the numbers
 	 */
@@ -85,13 +90,13 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	/**
 	 * A given postfix for a number
 	 */
-	private Character postfix;
+	private String postfix;
 
 	/**
 	 * A given postfix for the displayed maximum number
 	 */
 	@JsonProperty("max_postfix")
-	private Character maxPostfix;
+	private String maxPostfix;
 	/**
 	 * Show the decoration for both min and max in the value field
 	 */
@@ -163,6 +168,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	/**
 	 * If the slider is disabled
 	 */
+	@JsonProperty("disable")
 	private Boolean disabled;
 	/**
 	 * If keyboard can be used
@@ -190,6 +196,50 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	private Boolean dragInterval;
 
 	/**
+	 * The skin to apply, one of flat, big, modern, round, sharp or square. All skins ship in the one stylesheet.
+	 */
+	private IonRangeSliderTheme skin;
+	/**
+	 * Locks the slider so it cannot be moved by the user
+	 */
+	private Boolean block;
+	/**
+	 * Extra css classes added to the slider container
+	 */
+	@JsonProperty("extra_classes")
+	private String extraClasses;
+	/**
+	 * Centres the grid labels on their ticks
+	 */
+	@JsonProperty("grid_margin")
+	private Boolean gridMargin;
+	/**
+	 * Prefix of the minimum label
+	 */
+	@JsonProperty("min_prefix")
+	private String minPrefix;
+	/**
+	 * Prefix of the maximum label
+	 */
+	@JsonProperty("max_prefix")
+	private String maxPrefix;
+	/**
+	 * Allows the handles to be dragged past the from and to limits
+	 */
+	@JsonProperty("drag_over_limit")
+	private Boolean dragOverLimit;
+	/**
+	 * Shows a shadow for the from limit
+	 */
+	@JsonProperty("from_shadow")
+	private Boolean fromShadow;
+	/**
+	 * Shows a shadow for the to limit
+	 */
+	@JsonProperty("to_shadow")
+	private Boolean toShadow;
+
+	/**
 	 * Constructs a new instance of the image range slider
 	 */
 	public IonRangeSliderOptions()
@@ -202,6 +252,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
+	@JsonIgnore
 	public Integer getDebounce()
 	{
 		return debounce;
@@ -225,6 +276,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
+	@JsonIgnore
 	public Boolean getDualKnobs()
 	{
 		return dualKnobs;
@@ -240,6 +292,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	public IonRangeSliderOptions setDualKnobs(Boolean dualKnobs)
 	{
 		this.dualKnobs = dualKnobs;
+		this.type = Boolean.TRUE.equals(dualKnobs) ? IonRangeSliderTypes.Double : IonRangeSliderTypes.Single;
 		return this;
 	}
 
@@ -294,6 +347,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
+	@JsonIgnore
 	public Boolean getPin()
 	{
 		return pin;
@@ -317,6 +371,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
+	@JsonIgnore
 	public Boolean getSnaps()
 	{
 		return snaps;
@@ -455,7 +510,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public Character getPrefix()
+	public String getPrefix()
 	{
 		return prefix;
 	}
@@ -467,10 +522,22 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrefix(Character prefix)
+	public IonRangeSliderOptions setPrefix(String prefix)
 	{
 		this.prefix = prefix;
 		return this;
+	}
+
+	/**
+	 * Sets the prefix from a single character
+	 *
+	 * @param prefix
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setPrefix(char prefix)
+	{
+		return setPrefix(String.valueOf(prefix));
 	}
 
 	/**
@@ -528,7 +595,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public Character getPrettifySeparater()
+	public String getPrettifySeparater()
 	{
 		return prettifySeparater;
 	}
@@ -540,10 +607,22 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPrettifySeparater(Character prettifySeparater)
+	public IonRangeSliderOptions setPrettifySeparater(String prettifySeparater)
 	{
 		this.prettifySeparater = prettifySeparater;
 		return this;
+	}
+
+	/**
+	 * Sets the prettifySeparater from a single character
+	 *
+	 * @param prettifySeparater
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setPrettifySeparater(char prettifySeparater)
+	{
+		return setPrettifySeparater(String.valueOf(prettifySeparater));
 	}
 
 	/**
@@ -574,7 +653,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public Character getPostfix()
+	public String getPostfix()
 	{
 		return postfix;
 	}
@@ -586,10 +665,22 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setPostfix(Character postfix)
+	public IonRangeSliderOptions setPostfix(String postfix)
 	{
 		this.postfix = postfix;
 		return this;
+	}
+
+	/**
+	 * Sets the postfix from a single character
+	 *
+	 * @param postfix
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setPostfix(char postfix)
+	{
+		return setPostfix(String.valueOf(postfix));
 	}
 
 	/**
@@ -597,7 +688,7 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public Character getMaxPostfix()
+	public String getMaxPostfix()
 	{
 		return maxPostfix;
 	}
@@ -609,10 +700,22 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 	 *
 	 * @return
 	 */
-	public IonRangeSliderOptions setMaxPostfix(Character maxPostfix)
+	public IonRangeSliderOptions setMaxPostfix(String maxPostfix)
 	{
 		this.maxPostfix = maxPostfix;
 		return this;
+	}
+
+	/**
+	 * Sets the maxPostfix from a single character
+	 *
+	 * @param maxPostfix
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setMaxPostfix(char maxPostfix)
+	{
+		return setMaxPostfix(String.valueOf(maxPostfix));
 	}
 
 	/**
@@ -1052,4 +1155,268 @@ public class IonRangeSliderOptions<J extends IonRangeSliderOptions<J>>
 		return this;
 	}
 
+	/**
+	 * The skin to apply
+	 *
+	 * @return
+	 */
+	public IonRangeSliderTheme getSkin()
+	{
+		return skin;
+	}
+
+	/**
+	 * The skin to apply
+	 *
+	 * @param skin
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setSkin(IonRangeSliderTheme skin)
+	{
+		this.skin = skin;
+		return this;
+	}
+
+	/**
+	 * Locks the slider so it cannot be moved by the user
+	 *
+	 * @return
+	 */
+	public Boolean getBlock()
+	{
+		return block;
+	}
+
+	/**
+	 * Locks the slider so it cannot be moved by the user
+	 *
+	 * @param block
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setBlock(Boolean block)
+	{
+		this.block = block;
+		return this;
+	}
+
+	/**
+	 * Extra css classes added to the slider container
+	 *
+	 * @return
+	 */
+	public String getExtraClasses()
+	{
+		return extraClasses;
+	}
+
+	/**
+	 * Extra css classes added to the slider container
+	 *
+	 * @param extraClasses
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setExtraClasses(String extraClasses)
+	{
+		this.extraClasses = extraClasses;
+		return this;
+	}
+
+	/**
+	 * Centres the grid labels on their ticks
+	 *
+	 * @return
+	 */
+	public Boolean getGridMargin()
+	{
+		return gridMargin;
+	}
+
+	/**
+	 * Centres the grid labels on their ticks
+	 *
+	 * @param gridMargin
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setGridMargin(Boolean gridMargin)
+	{
+		this.gridMargin = gridMargin;
+		return this;
+	}
+
+	/**
+	 * Prefix of the minimum label
+	 *
+	 * @return
+	 */
+	public String getMinPrefix()
+	{
+		return minPrefix;
+	}
+
+	/**
+	 * Prefix of the minimum label
+	 *
+	 * @param minPrefix
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setMinPrefix(String minPrefix)
+	{
+		this.minPrefix = minPrefix;
+		return this;
+	}
+
+	/**
+	 * Prefix of the maximum label
+	 *
+	 * @return
+	 */
+	public String getMaxPrefix()
+	{
+		return maxPrefix;
+	}
+
+	/**
+	 * Prefix of the maximum label
+	 *
+	 * @param maxPrefix
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setMaxPrefix(String maxPrefix)
+	{
+		this.maxPrefix = maxPrefix;
+		return this;
+	}
+
+	/**
+	 * Allows the handles to be dragged past the from and to limits
+	 *
+	 * @return
+	 */
+	public Boolean getDragOverLimit()
+	{
+		return dragOverLimit;
+	}
+
+	/**
+	 * Allows the handles to be dragged past the from and to limits
+	 *
+	 * @param dragOverLimit
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setDragOverLimit(Boolean dragOverLimit)
+	{
+		this.dragOverLimit = dragOverLimit;
+		return this;
+	}
+
+	/**
+	 * Shows a shadow for the from limit
+	 *
+	 * @return
+	 */
+	public Boolean getFromShadow()
+	{
+		return fromShadow;
+	}
+
+	/**
+	 * Shows a shadow for the from limit
+	 *
+	 * @param fromShadow
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setFromShadow(Boolean fromShadow)
+	{
+		this.fromShadow = fromShadow;
+		return this;
+	}
+
+	/**
+	 * Shows a shadow for the to limit
+	 *
+	 * @return
+	 */
+	public Boolean getToShadow()
+	{
+		return toShadow;
+	}
+
+	/**
+	 * Shows a shadow for the to limit
+	 *
+	 * @param toShadow
+	 *
+	 * @return
+	 */
+	public IonRangeSliderOptions setToShadow(Boolean toShadow)
+	{
+		this.toShadow = toShadow;
+		return this;
+	}
+
+	/**
+	 * Validates the numeric range before it is rendered.
+	 * <ul>
+	 * <li>A non finite min, max, from or to is rejected</li>
+	 * <li>A min that is greater than the max is rejected with an {@link IllegalArgumentException}</li>
+	 * <li>A from or to outside of min..max is clamped into the range, which is what the library does on the client</li>
+	 * <li>On a double slider a from that is greater than the to is rejected</li>
+	 * </ul>
+	 *
+	 * @return this
+	 *
+	 * @throws IllegalArgumentException
+	 * 		when the range cannot be rendered
+	 */
+	public IonRangeSliderOptions validate()
+	{
+		requireFinite("min", min);
+		requireFinite("max", max);
+		requireFinite("from", from);
+		requireFinite("to", to);
+		if (min != null && max != null && min.doubleValue() > max.doubleValue())
+		{
+			throw new IllegalArgumentException("Ion Range Slider min (" + min + ") must not be greater than max (" + max + ")");
+		}
+		from = clamp(from);
+		to = clamp(to);
+		if (type == IonRangeSliderTypes.Double && from != null && to != null && from.doubleValue() > to.doubleValue())
+		{
+			throw new IllegalArgumentException("Ion Range Slider from (" + from + ") must not be greater than to (" + to + ")");
+		}
+		return this;
+	}
+
+	private Number clamp(Number value)
+	{
+		if (value == null)
+		{
+			return null;
+		}
+		if (max != null && value.doubleValue() > max.doubleValue())
+		{
+			return max;
+		}
+		if (min != null && value.doubleValue() < min.doubleValue())
+		{
+			return min;
+		}
+		return value;
+	}
+
+	private static void requireFinite(String name, Number value)
+	{
+		if (value != null && (Double.isNaN(value.doubleValue()) || Double.isInfinite(value.doubleValue())))
+		{
+			throw new IllegalArgumentException("Ion Range Slider " + name + " must be a finite number but was " + value);
+		}
+	}
 }

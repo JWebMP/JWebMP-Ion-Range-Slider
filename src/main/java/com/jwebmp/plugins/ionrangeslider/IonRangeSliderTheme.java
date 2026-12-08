@@ -1,83 +1,37 @@
-/*
- * Copyright (C) 2017 GedMarc
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package com.jwebmp.plugins.ionrangeslider;
 
-import com.jwebmp.core.base.references.CSSReference;
-
 /**
- * Applied themes for the slider
- *
- * @author GedMarc
- * @since 11 Jun 2017
+ * The skins that ship with ion.rangeSlider 2.x. All of them are contained in the one
+ * {@code ion.rangeSlider.css} stylesheet and are selected with the {@code skin} option, which renders the
+ * {@code irs--<skin>} class on the slider.
+ * <p>
+ * The pre 2.3 skins (html5, nice and simple) no longer exist upstream and have been removed.
  */
 public enum IonRangeSliderTheme
 {
-	Flat(IonRangeSliderReferencePool.IonRangeSliderFlatSkin.getCssReference()),
-	Html5(IonRangeSliderReferencePool.IonRangeSliderHtml5Skin.getCssReference()),
-	Modern(IonRangeSliderReferencePool.IonRangeSliderModernSkin.getCssReference()),
-	Nice(IonRangeSliderReferencePool.IonRangeSliderNiceSkin.getCssReference()),
-	Simple(IonRangeSliderReferencePool.IonRangeSliderSimpleSkin.getCssReference());
-	/**
-	 * Any sub data
-	 */
-	private CSSReference data;
+	Flat,
+	Big,
+	Modern,
+	Round,
+	Sharp,
+	Square;
 
 	/**
-	 * A new IonRangeSliderTheme
-	 */
-	IonRangeSliderTheme()
-	{
-
-	}
-
-	/**
-	 * A new IonRangeSliderTheme with data
-	 */
-	IonRangeSliderTheme(CSSReference data)
-	{
-		this.data = data;
-	}
-
-	/**
-	 * Returns the reference for the data
+	 * The skin name as understood by the library
 	 *
-	 * @return
+	 * @return the lower case skin name
 	 */
-	public CSSReference getData()
+	public String getSkinName()
 	{
-		return data;
+		return name().toLowerCase();
 	}
 
 	/**
-	 * Returns the name or the data contained within
-	 *
-	 * @return
+	 * Returns the skin name
 	 */
 	@Override
 	public String toString()
 	{
-		if (data != null)
-		{
-			return data.toString();
-		}
-		else
-		{
-			return name();
-		}
+		return getSkinName();
 	}
 }
